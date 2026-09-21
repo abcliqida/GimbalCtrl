@@ -1,0 +1,8 @@
+//
+// Created by unimage on 2026/9/10.
+//
+
+#ifndef GIMBALCTRL_USER_CALLBACKS_H
+#define GIMBALCTRL_USER_CALLBACKS_H
+
+#endif //GIMBALCTRL_USER_CALLBACKS_H
