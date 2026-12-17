@@ -63,6 +63,9 @@ float accel_z = 0;
 float gyro_x = 0;
 float gyro_y = 0;
 float gyro_z = 0;
+float gyro_x_bias = (0.0023f);
+float gyro_y_bias = 0.000f;
+float gyro_z_bias = (0.003f);
 
 uint8_t ICM45686_ReadReg(uint8_t addr, uint8_t *val)
 {
@@ -140,7 +143,7 @@ void ICM45686_data_process(void) {
     gyro_y = (int16_t)(spi6_rx_data_dma[10]<<8 | spi6_rx_data_dma[9])/32768.f*2000.f/180.f*M_PI;
     gyro_z = (int16_t)(spi6_rx_data_dma[12]<<8 | spi6_rx_data_dma[11])/32768.f*2000.f/180.f*M_PI;
 
-    pitch_chanel.spd_fbk = -(gyro_z-(-0.01f));
-    roll_chanel.spd_fbk = -gyro_y;
-    yaw_chanel.spd_fbk = -(gyro_x-(-0.007f));
+    pitch_chanel.spd_fbk = (gyro_z - gyro_z_bias);
+    roll_chanel.spd_fbk = -(gyro_y - gyro_y_bias);
+    yaw_chanel.spd_fbk = (gyro_x - gyro_x_bias);
 }

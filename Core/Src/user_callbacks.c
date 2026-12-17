@@ -10,7 +10,8 @@
 #include "icm45686.h"
 #include "motor_ctrl.h"
 #include "usart.h"
-#include "uart_cmd.h"
+#include "user_uart.h"
+#include "gimbal_ctrl.h"
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM1) {
@@ -39,7 +40,13 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     }
 
     if (htim->Instance == TIM6) {
-
+        mahony();
+        att_ctrl();
+        static uint16_t cnt = 0;
+        cnt = (cnt+1)%30;
+        if (cnt == 0) {
+            uart_data_send();
+        }
     }
 }
 

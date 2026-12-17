@@ -5,6 +5,8 @@
 #ifndef GIMBALCTRL_AS5048A_H
 #define GIMBALCTRL_AS5048A_H
 
+extern float d_pitch;
+extern float d_roll;
 
 void as5048a_read_pitch(void);
 void as5048a_read_roll(void);

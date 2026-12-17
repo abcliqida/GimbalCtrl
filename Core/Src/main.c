@@ -29,7 +29,7 @@
 /* USER CODE BEGIN Includes */
 #include "icm45686.h"
 #include "motor_ctrl.h"
-#include "uart_cmd.h"
+#include "user_uart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -72,12 +72,18 @@ static void MPU_Config(void);
   */
 int main(void)
 {
+
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
 
   /* MPU Configuration--------------------------------------------------------*/
   MPU_Config();
+
+  /* Enable the CPU Cache */
+
+  /* Enable I-Cache---------------------------------------------------------*/
+  SCB_EnableICache();
 
   /* MCU Configuration--------------------------------------------------------*/
 
@@ -110,6 +116,7 @@ int main(void)
   MX_UART5_Init();
   MX_SPI4_Init();
   MX_TIM2_Init();
+  MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
   ICM45686_Init();
   motor_ctrl_init();
@@ -128,6 +135,8 @@ int main(void)
   HAL_TIM_PWM_Start(&htim2,TIM_CHANNEL_1);
   HAL_TIM_PWM_Start(&htim2,TIM_CHANNEL_2);
   HAL_TIM_PWM_Start(&htim2,TIM_CHANNEL_3);
+
+  HAL_TIM_Base_Start_IT(&htim6);
 
   HAL_UARTEx_ReceiveToIdle_DMA(&huart5,uart5_rx_buf,UART5_RX_BUF_LEN);
 
@@ -263,10 +272,10 @@ void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
-  __disable_irq();
-  while (1)
-  {
-  }
+  // __disable_irq();
+  // while (1)
+  // {
+  // }
   /* USER CODE END Error_Handler_Debug */
 }
 #ifdef USE_FULL_ASSERT

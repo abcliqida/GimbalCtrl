@@ -6,7 +6,7 @@
 
 #include "motor_ctrl.h"
 
-#include "uart_cmd.h"
+#include "user_uart.h"
 
 void state_machine(void) {
     uint32_t cnt_max = 10000;

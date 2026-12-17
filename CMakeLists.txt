@@ -49,8 +49,9 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         Core/Src/icm45686.c
         Core/Src/as5048a.c
         Core/Src/motor_ctrl.c
-        Core/Src/uart_cmd.c
+        Core/Src/user_uart.c
         Core/Src/state_machine.c
+        Core/Src/gimbal_ctrl.cpp
 )
 
 # Add include paths

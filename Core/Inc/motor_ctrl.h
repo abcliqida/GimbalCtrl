@@ -32,6 +32,7 @@ typedef enum {
 }ctrl_mode_e;
 
 typedef struct {
+    uint32_t angle_raw;
     Var2r_t curr_2r_cmd;
     Var2r_t curr_2r_cmd_ext;
     Var2r_t volt_2r_cmd;
